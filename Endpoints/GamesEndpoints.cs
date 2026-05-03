@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using GameStore.Api.Dtos;
 
 namespace GameStore.Api.Endpoints;
@@ -26,6 +27,12 @@ public static class GamesEndpoints
 
         // POST /games
         group.MapPost("/",(CreateGameDto newGame) =>{
+            var validationError = Validate(newGame);
+            if (validationError is not null)
+            {
+                return validationError;
+            }
+
             GameDto game= new(
                 Id:games.Count +1,
                 newGame.Name,
@@ -39,6 +46,12 @@ public static class GamesEndpoints
 
         // PUT /games/{id}
         group.MapPut("/{id}",(int id, UpdateGameDto updatedGame) =>{
+            var validationError = Validate(updatedGame);
+            if (validationError is not null)
+            {
+                return validationError;
+            }
+
             var index=games.FindIndex(game=>game.Id==id);
             if (index==-1)
             {
@@ -64,5 +77,25 @@ public static class GamesEndpoints
             games.RemoveAll(game=>game.Id==id);
             return Results.NoContent();
             });
+    }
+
+    private static IResult? Validate<T>(T model)
+    {
+        var validationResults = new List<ValidationResult>();
+        var validationContext = new ValidationContext(model!);
+
+        if (Validator.TryValidateObject(model!, validationContext, validationResults, validateAllProperties: true))
+        {
+            return null;
+        }
+
+        var errors = validationResults
+            .SelectMany(result => result.MemberNames.Select(memberName => new { memberName, result.ErrorMessage }))
+            .GroupBy(item => item.memberName)
+            .ToDictionary(
+                group => group.Key,
+                group => group.Select(item => item.ErrorMessage ?? "Invalid value").ToArray());
+
+        return Results.ValidationProblem(errors);
     }
 }
