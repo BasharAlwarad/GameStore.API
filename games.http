@@ -23,3 +23,15 @@ Content-Type: application/json
     "Price":9.9,
     "ReleaseDate": "2017-03-03"
 }
+###############################
+
+#  PUT /games/id
+PUT http://localhost:5298/games/1
+Content-Type: application/json
+
+{
+    "Name": "The Legend of Zelda: Breath of the Wild",
+    "Genre": "Action-adventure",
+    "Price":9.9,
+    "ReleaseDate": "2017-03-03"
+}

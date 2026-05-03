@@ -28,4 +28,16 @@ app.MapPost("/games",(CreateGameDto newGame) =>
     games.Add(game);
     return Results.CreatedAtRoute(GetGameEndPoint,new {id=game.Id},game);
 });
+app.MapPut("/games/{id}",(int id, UpdateGameDto updatedGame) =>
+{
+    var index=games.FindIndex(game=>game.Id==id);
+    games[index]=new GameDto(
+        id,
+        updatedGame.Name,
+        updatedGame.Genre,
+        updatedGame.Price,
+        updatedGame.ReleaseDate
+    );
+    return Results.NoContent();
+});
 app.Run();
