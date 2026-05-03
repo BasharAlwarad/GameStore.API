@@ -10,3 +10,16 @@ GET http://localhost:5298/games
 
 #  GET /games/id
 GET http://localhost:5298/games/1
+
+###############################
+
+#  POST /games
+POST http://localhost:5298/games
+Content-Type: application/json
+
+{
+    "Name": "The Legend of Zelda: Breath of the Wild",
+    "Genre": "Action-adventure",
+    "Price":9.9,
+    "ReleaseDate": "2017-03-03"
+}
