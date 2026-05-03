@@ -1,0 +1,7 @@
+#  test server
+GET http://localhost:5298
+
+###############################
+
+#  GET /games
+GET http://localhost:5298/games

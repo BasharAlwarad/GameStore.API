@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "H1IRfJ8ePog=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\beelw\\Desktop\\GameStore.API\\GameStore.API.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\beelw\\.nuget\\packages\\microsoft.aspnetcore.openapi\\9.0.7\\microsoft.aspnetcore.openapi.9.0.7.nupkg.sha512",
+    "C:\\Users\\beelw\\.nuget\\packages\\microsoft.openapi\\1.6.17\\microsoft.openapi.1.6.17.nupkg.sha512"
+  ],
+  "logs": []
+}
