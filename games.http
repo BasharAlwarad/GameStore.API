@@ -18,8 +18,7 @@ POST http://localhost:5298/games
 Content-Type: application/json
 
 {
-    "Name": "The Legend of Zelda: Breath of the Wild",
-    "Genre": "Action-adventure",
+    "Genre": "A",
     "Price":9.9,
     "ReleaseDate": "2017-03-03"
 }
