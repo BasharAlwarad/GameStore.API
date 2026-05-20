@@ -53,7 +53,12 @@ TemporaryDependencyNodeTargetIdentifier=net9.0
 /warnaserror+:NU1605,SYSLIB0011
 
 [sourceFiles]
-Data/GameStoreContext.cs
+Data/
+ GameStoreContext.cs
+ Migrations/
+  20260517060445_InitialCreate.cs
+  20260517060445_InitialCreate.Designer.cs
+  GameStoreContextModelSnapshot.cs
 Dtos/
  CreateGameDto.cs
  GameDto.cs
@@ -412,6 +417,9 @@ Program.cs
 <DOTNET>/sdk/9.0.302/Sdks/Microsoft.NET.Sdk/analyzers/
  Microsoft.CodeAnalysis.CSharp.NetAnalyzers.dll
  Microsoft.CodeAnalysis.NetAnalyzers.dll
+<NUGET>/microsoft.codeanalysis.analyzers/3.3.4/analyzers/dotnet/cs/
+ Microsoft.CodeAnalysis.Analyzers.dll
+ Microsoft.CodeAnalysis.CSharp.Analyzers.dll
 <NUGET>/microsoft.entityframeworkcore.analyzers/9.0.7/analyzers/dotnet/cs/Microsoft.EntityFrameworkCore.Analyzers.dll
 
 [analyzerConfigFiles]
